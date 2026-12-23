@@ -52,7 +52,6 @@ with open("songs_artists.txt", "r", encoding="utf-8") as f:
             driver.find_element(By.XPATH, '//*[@id="search-wrap"]/div/div[2]/a[1]').click()
         
         try:
-            #not working
             driver.find_element(By.XPATH, '//*[@id="app"]/div[1]/div/div[2]/button').click()
         except:
             pass
