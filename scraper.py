@@ -36,9 +36,9 @@ os.mkdir(os.getcwd() + '/album_covers')
 os.mkdir(os.getcwd() + '/tab')
 
 tab_info_test = []
+driver = webdriver.Edge()
 with open("songs_artists.txt", "r", encoding="utf-8") as f:
     for i in range(500):
-        driver = webdriver.Edge()
         #can use urllib.parse.quote() instead, or keep song and artist as readline and in the driver.get() use song.translate() or urllib.parse.quote(song)
         song = f.readline()[:-1].translate(str.maketrans({'&': '%26', '?': '', "'": '%27', ',': '%2C'}))
         artist = f.readline()[:-1].translate(str.maketrans({'&': '%26', '?': '', "'": '%27', ',': '%2C'}))
@@ -95,13 +95,12 @@ with open("songs_artists.txt", "r", encoding="utf-8") as f:
         driver.find_element(By.XPATH, '//*[@id="control-play"]').click()
         time.sleep(.15)
         album_cover = driver.find_element(By.XPATH, '//*[@id="youtube-container"]').screenshot_as_png
-        driver.quit()
         imageStream = io.BytesIO(album_cover)
         image = Image.open(imageStream)
         image.save(f'{os.getcwd()}/album_covers/{i}.png')
 
         tab_info_test.append({'Song': song, 'Artist': artist, 'Guitarist': guitarist, 'Guitar': guitar, 'Lead/Rhythm': lead_rhythm, 'Guitar Tone': guitar_tone})
-        driver.quit()
+driver.quit()
 
 for i in tab_info_test:
     i['Song'] = i['Song'].replace('%26', '&').replace('%27', "'").replace('%2C', ',')
