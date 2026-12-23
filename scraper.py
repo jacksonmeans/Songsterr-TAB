@@ -106,3 +106,4 @@ for i in tab_info_test:
     i['Artist'] = i['Artist'].replace('%26', '&').replace('%27', "'").replace('%2C', ',')
 json.dump(tab_info_test, open("tab_info.json", 'w'))
 #manually changed https://www.songsterr.com/a/wsa/linkin-park-numb-fingerstyle-tab-s91316
+#also manually changed blink-182, weird behavior
